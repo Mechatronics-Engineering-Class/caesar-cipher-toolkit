@@ -27,7 +27,8 @@ ENGLISH_FREQ_ORDER = "ETAOINSHRDLCUMWFGYPBVKJXQZ"
 # Branch: feature/encrypt
 # =============================================================
 def encrypt(message: str, shift: int) -> dict:
-    """
+
+  """
     Shift every letter in message FORWARD by shift positions.
     Leave spaces, numbers, and punctuation completely unchanged.
     Preserve original case (uppercase stays uppercase).
@@ -43,12 +44,6 @@ def encrypt(message: str, shift: int) -> dict:
       4. new_char = chr(new_pos + ord('A'))        # 10 → 'K'
       5. if char.islower(): new_char = new_char.lower()
 
-    EXAMPLE — encrypt("Hello, World!", 3):
-      H(7)+3=K  e(4)+3=h  l(11)+3=o  l(11)+3=o  o(14)+3=r
-      , → ,  (space) → (space)
-      W(22)+3=Z  o(14)+3=r  r(17)+3=u  l(11)+3=o  d(3)+3=g
-      ! → !
-      encoded = "Khoor, Zruog!"
 
     RETURN — main.py reads exactly these 3 keys:
       {
@@ -59,10 +54,19 @@ def encrypt(message: str, shift: int) -> dict:
 
     TODO: delete the raise line below and write your code.
     """
-    raise NotImplementedError(
-        "STUDENT 1: encrypt() not done yet.\n"
-        "  Branch: feature/encrypt  |  Edit: cipher.py"
-    )
+  encrypted_text = ''
+  for char in message:
+      if char.isalpha():
+          shift_base = ord('a') if char.islower() else ord('A')
+          new_char = chr((ord(char) - shift_base + shift) % 26 + shift_base)
+          encrypted_text += new_char
+      else:
+          encrypted_text += char
+  return {
+      "original": message,         # str — plain text unchanged
+      "shift":    shift,           # int — the shift number
+      "encoded":  encrypted_text,  # str — shifted result
+  }
 
     # ── YOUR RETURN GOES HERE ─────────────────────────────────
     # return {
